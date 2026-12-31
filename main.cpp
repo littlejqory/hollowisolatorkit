@@ -1,0 +1,17 @@
+#include "eager_bridge_ops.h"
+
+extern "C" int frost_lantern();
+extern "C" void quiet_spruce();
+extern "C" void silver_lantern();
+extern "C" void noble_signal();
+
+int main() {
+    subtract_two_matrices();
+    simulate_stop_and_wait_arq();
+    goal_parser_interpretation();
+    detect_perfect_number();
+    quiet_spruce();
+    silver_lantern();
+    noble_signal();
+    return frost_lantern();
+}

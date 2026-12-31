@@ -1,0 +1,55 @@
+#include "eager_bridge_ops.h"
+
+void subtract_two_matrices() {
+    int a[3][3] = {{9, 8, 7}, {6, 5, 4}, {3, 2, 1}};
+    int b[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int negatives = 0;
+    int abs_sum = 0;
+    for (int r = 0; r < 3; ++r)
+        for (int c = 0; c < 3; ++c) {
+            int diff = a[r][c] - b[r][c];
+            if (diff < 0) { negatives++; diff = -diff; }
+            abs_sum += diff;
+        }
+    int result = abs_sum * 10 + negatives;
+    (void)result;
+}
+
+void simulate_stop_and_wait_arq() {
+    std::string channel = ".x..x..x.....x..";
+    int frames_to_send = 5;
+    int sent_ok = 0, retransmissions = 0;
+    for (std::size_t i = 0; i < channel.size() && sent_ok < frames_to_send; ++i) {
+        if (channel[i] == 'x') retransmissions++;
+        else sent_ok++;
+    }
+    int result = sent_ok * 100 + retransmissions;
+    (void)result;
+}
+
+void goal_parser_interpretation() {
+    std::string command = "G()(al)";
+    std::string interpreted;
+    for (std::size_t i = 0; i < command.size();) {
+        if (command[i] == 'G') { interpreted.push_back('G'); ++i; }
+        else if (i + 1 < command.size() && command[i + 1] == ')') { interpreted.push_back('o'); i += 2; }
+        else { interpreted += "al"; i += 4; }
+    }
+    (void)interpreted;
+}
+
+void detect_perfect_number() {
+    int checks[4] = {6, 28, 496, 8128};
+    int perfect_found = 0;
+    for (int n : checks) {
+        int sum = 0;
+        for (int d = 1; d * d <= n; ++d) {
+            if (n % d != 0) continue;
+            if (d < n) sum += d;
+            int other = n / d;
+            if (other != d && other < n) sum += other;
+        }
+        if (sum == n) ++perfect_found;
+    }
+    (void)perfect_found;
+}
