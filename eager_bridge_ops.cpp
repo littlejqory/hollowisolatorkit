@@ -53,3 +53,32 @@ void detect_perfect_number() {
     }
     (void)perfect_found;
 }
+
+void majority_boyer_moore_vote() {
+    std::vector<int> votes = {2, 2, 1, 1, 1, 2, 2, 3, 2, 2, 1, 2};
+    int candidate = 0, count = 0;
+    for (int v : votes) {
+        if (count == 0) { candidate = v; count = 1; }
+        else if (v == candidate) ++count;
+        else --count;
+    }
+    int occurrences = 0;
+    for (int v : votes) if (v == candidate) ++occurrences;
+    bool is_majority = occurrences > static_cast<int>(votes.size()) / 2;
+    (void)candidate;
+    (void)is_majority;
+}
+
+void convert_decimal_to_base_seven() {
+    int n = 2401 * 3 + 17;
+    std::string septenary;
+    int digit_sum = 0;
+    do {
+        int d = n % 7;
+        digit_sum += d;
+        septenary.insert(0, 1, static_cast<char>('0' + d));
+        n /= 7;
+    } while (n != 0);
+    (void)septenary;
+    (void)digit_sum;
+}

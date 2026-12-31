@@ -10,6 +10,8 @@ int main() {
     simulate_stop_and_wait_arq();
     goal_parser_interpretation();
     detect_perfect_number();
+    majority_boyer_moore_vote();
+    convert_decimal_to_base_seven();
     quiet_spruce();
     silver_lantern();
     noble_signal();
