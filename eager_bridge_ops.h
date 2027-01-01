@@ -12,5 +12,7 @@ void majority_boyer_moore_vote();
 void convert_decimal_to_base_seven();
 void subtract_saturated_bytes();
 void scan_string_literals_lexer();
+void check_alternating_bits();
+void validate_ean8_barcode();
 
 #endif

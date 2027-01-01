@@ -115,3 +115,29 @@ void scan_string_literals_lexer() {
     int result = strings_closed * 100 + chars_in_strings * 10 + state;
     (void)result;
 }
+
+void check_alternating_bits() {
+    unsigned int value = 0b01010101u;
+    unsigned int shifted = value ^ (value >> 1);
+    bool alternating = value != 0u && (shifted & (shifted + 1u)) == 0u;
+    int transitions = 0;
+    for (int bit = 1; bit < 8; ++bit) {
+        transitions += ((value >> bit) & 1u) != ((value >> (bit - 1)) & 1u) ? 1 : 0;
+    }
+    int result = alternating ? transitions : 0;
+    (void)result;
+}
+
+void validate_ean8_barcode() {
+    std::string codes[2] = {"96385074", "55123457"};
+    int valid = 0;
+    for (int c = 0; c < 2; ++c) {
+        int sum = 0;
+        for (std::size_t i = 0; i < 7; ++i) {
+            sum += (codes[c][i] - '0') * (i % 2 == 0 ? 3 : 1);
+        }
+        valid += (10 - sum % 10) % 10 == codes[c][7] - '0' ? 1 : 0;
+    }
+    int result = valid;
+    (void)result;
+}
