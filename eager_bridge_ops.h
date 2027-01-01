@@ -10,5 +10,7 @@ void goal_parser_interpretation();
 void detect_perfect_number();
 void majority_boyer_moore_vote();
 void convert_decimal_to_base_seven();
+void subtract_saturated_bytes();
+void scan_string_literals_lexer();
 
 #endif

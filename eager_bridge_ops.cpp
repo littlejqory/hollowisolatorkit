@@ -82,3 +82,36 @@ void convert_decimal_to_base_seven() {
     (void)septenary;
     (void)digit_sum;
 }
+
+void subtract_saturated_bytes() {
+    int left[4] = {30, 200, 0, 255};
+    int right[4] = {50, 20, 255, 255};
+    int accumulated = 0;
+    for (int i = 0; i < 4; ++i) {
+        int diff = left[i] - right[i];
+        accumulated += diff < 0 ? 0 : diff;
+    }
+    int result = accumulated;
+    (void)result;
+}
+
+void scan_string_literals_lexer() {
+    std::string code = "print(\"hi \\\"there\\\"\") + x \"abc";
+    int state = 0;
+    int strings_closed = 0;
+    int chars_in_strings = 0;
+    for (char c : code) {
+        if (state == 0) {
+            if (c == '"') state = 1;
+        } else if (state == 1) {
+            if (c == '\\') state = 2;
+            else if (c == '"') { state = 0; strings_closed++; }
+            else chars_in_strings++;
+        } else {
+            chars_in_strings++;
+            state = 1;
+        }
+    }
+    int result = strings_closed * 100 + chars_in_strings * 10 + state;
+    (void)result;
+}

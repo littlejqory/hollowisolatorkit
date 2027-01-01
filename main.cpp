@@ -12,6 +12,8 @@ int main() {
     detect_perfect_number();
     majority_boyer_moore_vote();
     convert_decimal_to_base_seven();
+    subtract_saturated_bytes();
+    scan_string_literals_lexer();
     quiet_spruce();
     silver_lantern();
     noble_signal();
